@@ -51,16 +51,28 @@
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* APP SHELL
+   iOS 26 Safari paints the scrolling document's pixels behind its translucent
+   status bar and clips fixed elements to its "inner" viewport. With a
+   normally scrolling document that means page content bleeds through the strip
+   above the sticky header, and the full-screen menu leaves see-through gaps at
+   the top and bottom. Locking the document and scrolling .scroll-root instead
+   keeps those strips the solid body colour. */
 html {
-  scroll-padding-top: calc(var(--header-h) + 1rem);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
 }
 
 body {
   margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
@@ -69,8 +81,23 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-body.menu-open,
-body.lb-open { overflow: hidden; }
+body.menu-open .scroll-root,
+body.lb-open .scroll-root { overflow: hidden; }
+
+/* The real scroller: anchors, the sticky header and smooth scrolling live here. */
+.scroll-root {
+  height: 100vh;
+  height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-root { scroll-behavior: smooth; }
+}
 
 /* Very light film grain over the whole page. Purely decorative and static. */
 body::after {
@@ -602,6 +629,17 @@ p { margin: 0 0 1.1em; }
   line-height: 1.15;
   outline: 1px solid rgba(255, 255, 255, 0.4);
   outline-offset: -0.75rem;
+}
+
+/* Stack the About columns on phones/tablets. Side by side they squeeze the
+   title onto two words a line and crush the pullquote into a sliver. */
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .about__side { gap: 2rem; }
+  .pullquote { margin-inline: 0; }
 }
 
 
