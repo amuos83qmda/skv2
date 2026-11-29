@@ -144,8 +144,8 @@
             <dl class="notes__list">
               <div><dt>Lineup</dt><dd>Five piece band</dd></div>
               <div><dt>Sound</dt><dd>Pop, soul, rock and roll</dd></div>
-              <div><dt>Home</dt><dd>Warsaw, Indiana</dd></div>
-              <div><dt>Playing</dt><dd>Shows and gigs across Indy</dd></div>
+              <div><dt>Home</dt><dd>Warsaw, IN</dd></div>
+              <div><dt>Playing</dt><dd>Shows and gigs across Indiana</dd></div>
             </dl>
           </aside>
         </div>
@@ -418,14 +418,23 @@
         <!--
           ======================================================================
           FORMSPREE SETUP
-          1. Create a form at https://formspree.io and copy its endpoint URL.
-          2. Replace the whole action value below (the one ending in YOUR_FORM_ID)
-             with your endpoint, for example: https://formspree.io/f/abcdwxyz
-          That is the only change needed. Until then, the form tells visitors it
-          is not connected yet and points them to the email and phone above.
+          Formspree stores each submission, emails it, and posts it to Discord.
+
+          1. Create the form at https://formspree.io and copy its endpoint
+             (https://formspree.io/f/XXXXXXXX).
+          2. Replace the action value below (the one ending in YOUR_FORM_ID).
+          3. Email notification: form -> Workflow -> Email action. The target
+             must be a verified address on the account (Account -> Emails).
+             Free plan allows two linked addresses.
+          4. Discord: create a webhook in Discord (Server Settings ->
+             Integrations -> Webhooks), then form -> Workflow -> + Add New ->
+             Discord, paste the webhook URL and Connect.
+
+          Until the action holds a real endpoint the form says it is not
+          connected and points visitors to the email and phone below.
           ======================================================================
         -->
-        <form class="form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <form class="form" id="contact-form" action="https://formspree.io/f/mqpqovgq" method="POST">
           <div class="field">
             <label for="cf-name">Name</label>
             <input id="cf-name" name="name" type="text" autocomplete="name" required>
@@ -442,9 +451,11 @@
           <!-- Spam trap for Formspree. Leave as is. -->
           <p class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
           <input type="hidden" name="_subject" value="New message from The SuperKools website">
+          <!-- Title used on the Formspree -> Discord card -->
+          <input type="hidden" name="subject" value="New message from superkools.com">
 
           <div class="form__actions">
-            <button class="btn btn--primary" type="submit">Send message</button>
+            <button class="btn btn--primary" type="submit">Send</button>
             <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
           </div>
         </form>
