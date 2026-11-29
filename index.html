@@ -76,6 +76,10 @@
   <!-- ======================================================================
        HEADER + NAV
        ====================================================================== -->
+  <!-- App shell: the document itself stays locked on iOS Safari, this scrolls.
+       See the APP SHELL note at the top of css/style.css. -->
+  <div class="scroll-root" id="scroll-root">
+
   <header class="site-header">
     <div class="site-header__inner">
       <a class="brand" href="#top" aria-label="The SuperKools, back to top">
@@ -460,6 +464,8 @@
       <a class="site-footer__top" href="#top">Back to top</a>
     </div>
   </footer>
+
+  </div><!-- /.scroll-root -->
 
   <!-- ======================================================================
        LIGHTBOX (photo viewer). Populated by js/script.js.
