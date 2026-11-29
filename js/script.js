@@ -229,10 +229,15 @@ function initNavigation() {
   });
   mq.addEventListener('change', () => setMenu(false));
 
-  /* Thin divider under the header once the page scrolls */
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  /* Thin divider under the header once the page scrolls.
+     The document itself does not scroll on iOS (see .scroll-root), so read the
+     scroller. Scroll events do not bubble, but capture catches them. */
+  const scroller = document.getElementById('scroll-root');
+  const scrollTop = () => (scroller ? scroller.scrollTop : window.scrollY);
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollTop() > 8);
   onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  window.addEventListener('resize', onScroll);
 
   /* Highlight the link for the section currently in view */
   const links = $$('.nav__list a[href^="#"]');
